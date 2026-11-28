@@ -93,7 +93,7 @@ export const projects: PortfolioProject[] = [
       "NGO and donation management platform supporting dynamic fundraising campaigns, bilingual (Bangla/English) UI support, and separate role-based dashboards for Admins and Volunteers.",
     technologies: ["Next.js", "TypeScript", "MongoDB", "NextAuth.js", "Tailwind CSS"],
     image: "/oneworldhans_web.png",
-    liveUrl: "https://oneworldhands.vercel.app",
+    liveUrl: "https://one-world-hands.vercel.app",
     githubUrl: "https://github.com/shalfaz/one-world-hands",
   },
   {
