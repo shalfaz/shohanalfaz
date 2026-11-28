@@ -3,9 +3,9 @@ import "./globals.css";
 import { SiteShell } from "@/components/site-shell";
 
 export const metadata: Metadata = {
-  title: "Shohan Hossain Alfaz | Junior Web Developer",
+  title: "Shohan Hossain Alfaz | Junior Software Engineer",
   description:
-    "Portfolio of Shohan Hossain Alfaz, a junior web developer building responsive React.js, Next.js, and TypeScript applications.",
+    "Portfolio of Shohan Hossain Alfaz, a junior software engineer building responsive React.js, Next.js, and TypeScript applications.",
   icons: { icon: "/favicon.png" },
 };
 

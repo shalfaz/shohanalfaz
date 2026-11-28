@@ -12,12 +12,12 @@ export default function Home() {
           <p className="availability-pill"><span />OPEN TO WEB DEVELOPMENT OPPORTUNITIES</p>
           <p className="hero-intro">HELLO, I'M SHOHAN HOSSAIN ALFAZ</p>
           <h1>Building Modern <em>Digital Experiences.</em></h1>
-          <p className="hero-role">Junior Web Developer</p>
-          <p className="hero-summary">I build responsive web applications and e-commerce experiences using React.js, Next.js, and TypeScript. Passionate about clean UI, practical problem-solving, and creating impactful digital products.</p>
+          <p className="hero-role">Junior Software Engineer</p>
+          <p className="hero-summary">I build scalable full-stack web applications, multi-tenant SaaS platforms, and e-commerce experiences using React, Next.js, and TypeScript. Passionate about clean UI, practical problem-solving, and building impactful digital products.</p>
           <div className="hero-actions reference-actions">
             <Link className="button button-primary" href="/projects">View Projects <span>→</span></Link>
             <Link className="button button-secondary" href="/contact">Contact Me</Link>
-            <a className="button button-ghost" href={personal.cvDownloadUrl} download>Download CV <span>↓</span></a>
+            <a className="button button-ghost" href={personal.cvDownloadUrl} target="_blank" rel="noopener noreferrer" download="Shohan_Hossain_Alfaz_CV.pdf">Download CV <span>↓</span></a>
           </div>
           <div className="hero-connect-row">
             <div className="hero-social-row">
