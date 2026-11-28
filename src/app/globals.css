@@ -1318,3 +1318,7 @@ html[data-theme="night"] .project-image-wrap img { filter: none; }
 /* Contact location: crisp */
 .contact-details p { color: #1e293b; opacity: 1; filter: none; -webkit-font-smoothing: antialiased; font-weight: 500; }
 html[data-theme="night"] .contact-details p { color: #e2e8f0; }
+
+/* About bio alignment */
+.about-hero-copy > p.sm\:text-justify { text-align: left; }
+@media (min-width: 640px) { .about-hero-copy > p.sm\:text-justify { text-align: justify; } }

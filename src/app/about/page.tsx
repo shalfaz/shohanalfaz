@@ -35,20 +35,16 @@ export default function AboutPage() {
         <div className="about-hero-copy">
           <p className="eyebrow"><span />About me</p>
           <h1 id="about-title">Shohan Hossain Alfaz</h1>
-          <p className="about-hero-role">Web Developer <span>·</span> Building for the web</p>
-          <p>
-            I&apos;m a Web Developer focused on building responsive applications and thoughtful digital experiences. Working across React, Next.js, and TypeScript, I bring together polished frontend interfaces with full-stack features, APIs, and database integrations.
-          </p>
-          <p>
-            My work includes e-commerce platforms, where I contribute to product discovery, search, shopping flows, and the systems behind them. I care about clear, maintainable implementation and interfaces that make complex tasks feel straightforward. I&apos;m also developing my knowledge of cybersecurity and secure application practices.
-          </p>
+          <p className="about-hero-role">Junior Software Engineer <span>·</span> Building for the web</p>
+          <p className="text-left sm:text-justify">I&apos;m a Junior Software Engineer focused on building scalable full-stack web applications, multi-tenant SaaS platforms, and thoughtful digital experiences. Working across React, Next.js, TypeScript, and MongoDB, I bring together polished frontend interfaces with robust APIs and database architectures.</p>
+          <p className="text-left sm:text-justify">My work spans multi-tenant financial ledger systems (KoriKhata), full-stack e-commerce platforms (Shilpalay and Looklify), and AI-integrated marketplaces (TaskAnt). I care deeply about clean, maintainable implementation, role-based security, and intuitive interfaces that make complex workflows feel effortless.</p>
           <div className="about-hero-actions">
             <Link className="button button-primary" href="/contact">Contact me <span aria-hidden="true">→</span></Link>
-            <a className="button button-secondary" href={personal.cvDownloadUrl} download>Download CV <span aria-hidden="true">↓</span></a>
+            <a className="button button-secondary" href={personal.cvDownloadUrl} target="_blank" rel="noopener noreferrer" download="Shohan_Hossain_Alfaz_CV.pdf">Download CV <span aria-hidden="true">↓</span></a>
           </div>
           <div className="about-quick-facts">
-            <div><span>Role</span><strong>Web Developer</strong></div>
-            <div><span>Focus</span><strong>Applications &amp; e-commerce</strong></div>
+            <div><span>Role</span><strong>Junior Software Engineer</strong></div>
+            <div><span>Focus</span><strong>SaaS, E-Commerce &amp; Web Apps</strong></div>
             <div><span>Location</span><strong>{personal.location}</strong></div>
           </div>
         </div>
