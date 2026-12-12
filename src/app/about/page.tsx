@@ -15,7 +15,7 @@ export default function AboutPage() {
           <div className="about-profile-glow" aria-hidden="true" />
           <div className="about-profile-card">
             <Image
-              src="/herobanner.jpg"
+              src="/images/herobanner.jpg"
               alt="Shohan Hossain Alfaz"
               fill
               priority

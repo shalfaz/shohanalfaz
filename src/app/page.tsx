@@ -38,7 +38,7 @@ export default function Home() {
           <div className="visual-ring ring-two" />
           <div className="visual-ring ring-three" />
           <div className="developer-card profile-card">
-            <Image src="/herobanner.jpg" alt="Shohan Hossain Alfaz" fill priority sizes="(max-width: 760px) 88vw, 390px" className="profile-image" />
+            <Image src="/images/herobanner.jpg" alt="Shohan Hossain Alfaz" fill priority sizes="(max-width: 760px) 88vw, 390px" className="profile-image" />
             <div className="developer-card-status"><i /> AVAILABLE FOR OPPORTUNITIES</div>
           </div>
           <div className="tech-chip chip-react"><span>⚛</span> React.js</div>

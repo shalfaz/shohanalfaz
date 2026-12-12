@@ -6,7 +6,7 @@ export const metadata: Metadata = {
   title: "Shohan Hossain Alfaz | Junior Software Engineer",
   description:
     "Portfolio of Shohan Hossain Alfaz, a junior software engineer building responsive React.js, Next.js, and TypeScript applications.",
-  icons: { icon: "/favicon.png" },
+  icons: { icon: "/images/favicon.png" },
 };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
