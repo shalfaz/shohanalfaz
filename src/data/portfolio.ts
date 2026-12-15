@@ -5,7 +5,7 @@ export const personal = {
   summary: "Aspiring Software Engineer with hands-on experience building responsive web applications and e-commerce platforms using React.js, Next.js, and TypeScript. Passionate about creating impactful digital solutions and contributing to innovative development teams.",
   location: "Dhaka, Bangladesh",
   email: "sh.alfaz.dev@gmail.com",
-  cvDownloadUrl: "/Shohan_Hossain_Alfaz_CV.pdf?v=2",
+  cvDownloadUrl: "/Shohan_Hossain_Alfaz_CV.pdf",
   links: {
     portfolio: "https://shohanalfaz.vercel.app/",
     linkedin: "https://www.linkedin.com/in/shohan-hossain-alfaz-2bb5a8449",
