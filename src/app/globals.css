@@ -536,8 +536,8 @@ html[data-theme="day"] .developer-card-code { background: rgba(255,255,255,.86);
 .developer-card-code span { grid-column: 1; color: #596981; font: 10px/2.1 Consolas, monospace; }.developer-card-code p { grid-column: 2; margin: 0; color: var(--text); font: 10px/2.1 Consolas, monospace; }.developer-card-code b { color: #bc9cff; }.developer-card-code strong { color: var(--cyan); font-weight: 500; }
 .reference-visual .tech-chip { display: flex; align-items: center; gap: 8px; min-width: 104px; }
 .reference-visual .tech-chip span { min-width: 22px; height: 22px; display: grid; place-items: center; border-radius: 5px; background: rgba(98,217,255,.12); color: var(--cyan); }
-.reference-visual .chip-react { top: 72px; right: -12px; }.reference-visual .chip-next { bottom: 98px; left: -26px; }.reference-visual .chip-ts { right: 10px; bottom: 48px; }
-@media (max-width: 900px) { .reference-hero { grid-template-columns: 1fr 370px; }.reference-copy h1 { font-size: 58px; }.developer-card { width: 350px; }.ring-three { width: 430px; height: 430px; }.reference-visual .chip-next { left: -6px; } }
+.reference-visual .chip-react { top: 72px; right: -12px; }.reference-visual .chip-next { bottom: 98px; left: -10px; }.reference-visual .chip-ts { right: 10px; bottom: 48px; }
+@media (max-width: 900px) { .reference-hero { grid-template-columns: 1fr 370px; }.reference-copy h1 { font-size: 58px; }.developer-card { width: 350px; }.ring-three { width: 430px; height: 430px; }.reference-visual .chip-next { left: 0; } }
 @media (max-width: 760px) { .reference-hero { grid-template-columns: 1fr; min-height: unset; padding-top: 52px; }.reference-copy h1 { font-size: clamp(44px, 13vw, 62px); }.reference-visual { height: 480px; margin-top: 18px; }.developer-card { width: min(370px, 88vw); height: 410px; }.ring-one { width: 330px; height: 330px; }.ring-two { width: 390px; height: 390px; }.ring-three { width: 450px; height: 450px; }.reference-visual .chip-react { right: 0; }.reference-visual .chip-next { left: 0; }.reference-visual .chip-ts { right: 5px; }.reference-actions { display: grid; grid-template-columns: repeat(2,1fr); }.reference-actions .button { width: 100%; }.reference-actions .button:last-child { grid-column: 1/-1; } }
 @media (max-width: 380px) { .availability-pill { font-size: 8px; }.reference-copy h1 { font-size: 43px; }.reference-actions { grid-template-columns: 1fr; }.reference-actions .button:last-child { grid-column: auto; }.developer-card { height: 390px; }.developer-monogram { top: 42px; width: 125px; height: 125px; }.hero-social-row > span { width: 100%; }.hero-social-row { flex-wrap: wrap; }.hero-connect-row { align-items: flex-start; flex-direction: column; gap: 16px; }.hero-mini-stats { width: 100%; }.hero-mini-stats div { flex: 1; padding-left: 10px; } }
 
@@ -1288,6 +1288,13 @@ html[data-theme="night"] { --accent-text: #7dd3fc; --body-text: #cbd5e1; --small
 .hero-mini-stats span, .hero-social-row > span:first-child { color: var(--small-text); font-size: 10px; opacity: 1; }
 .hero-social-row > span:first-child { font-size: 11px; }
 .hero-mini-stats strong { font-size: 18px; }
+
+.home-page .reference-copy h1 { font-size: clamp(36px, 5.2vw, 70px); line-height: 1.04; }
+.home-page .reference-copy .hero-role { margin-top: 18px; font-size: clamp(19px, 1.7vw, 21px); line-height: 1.4; }
+@media (max-width: 760px) {
+  .home-page .reference-copy h1 { font-size: clamp(24px, 8.5vw, 46px); }
+  .home-page .reference-copy .hero-role { margin-top: 16px; font-size: clamp(17px, 4.8vw, 19px); }
+}
 .developer-card-code span, .window-bar span, .code-content b { color: var(--small-text); }
 .main-nav > a { color: var(--body-text); }
 .main-nav > a:hover, .main-nav > a.active { color: var(--text); }
