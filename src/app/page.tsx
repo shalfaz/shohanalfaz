@@ -10,9 +10,8 @@ export default function Home() {
       <section className="hero reference-hero section-wrap">
         <div className="hero-copy reference-copy">
           <p className="availability-pill"><span />OPEN TO WEB DEVELOPMENT OPPORTUNITIES</p>
-          <p className="hero-intro">HELLO, I'M SHOHAN HOSSAIN ALFAZ</p>
-          <h1>Building Modern <em>Digital Experiences.</em></h1>
-          <p className="hero-role">Junior Software Engineer</p>
+          <h1>Hi, I’m <em>Shohan Hossain Alfaz</em></h1>
+          <h2 className="hero-role">Junior Software Engineer — Building Modern Digital Experiences.</h2>
           <p className="hero-summary">I build scalable full-stack web applications, multi-tenant SaaS platforms, and e-commerce experiences using React, Next.js, and TypeScript. Passionate about clean UI, practical problem-solving, and building impactful digital products.</p>
           <div className="hero-actions reference-actions">
             <Link className="button button-primary" href="/projects">View Projects <span>→</span></Link>
