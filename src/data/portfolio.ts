@@ -42,6 +42,17 @@ type PortfolioProject = {
 
 export const projects: PortfolioProject[] = [
   {
+    name: "MergeGuard",
+    category: "AI DEVTOOL",
+    title: "AI-Powered GitHub PR Reviewer & Auto-Fixer",
+    description:
+      "AI-powered GitHub PR reviewer and auto-fixer with webhook signature verification, static security checks, /fix auto-fix commits with protected-branch guards, and analytics.",
+    technologies: ["Next.js", "TypeScript", "MongoDB", "Octokit", "Gemini API"],
+    image: "/images/mergeguard_web.png",
+    liveUrl: "https://mergeguard-co.vercel.app",
+    githubUrl: "https://github.com/shalfaz/mergeguard",
+  },
+  {
     name: "KoriKhata",
     category: "FINANCIAL SAAS",
     title: "Multi-Tenant Financial Ledger & Expense SaaS",
