@@ -1,19 +1,38 @@
 "use client";
 
+import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
+import { FaMoon, FaSun, FaTree, FaWater, FaWandMagicSparkles } from "react-icons/fa6";
 import { navigation, personal } from "@/data/portfolio";
+
+const themes = [
+  { id: "day", label: "Light", icon: FaSun },
+  { id: "night", label: "Dark", icon: FaMoon },
+  { id: "ocean", label: "Ocean / Teal", icon: FaWater },
+  { id: "sunset", label: "Warm Sunset", icon: FaWandMagicSparkles },
+  { id: "forest", label: "Forest", icon: FaTree },
+] as const;
+
+type Theme = (typeof themes)[number]["id"];
+
+function isTheme(value: string | null): value is Theme {
+  return themes.some((theme) => theme.id === value);
+}
 
 export function SiteShell({ children }: { children: React.ReactNode }) {
   const pathname = usePathname();
-  const [theme, setTheme] = useState<"night" | "day">("night");
+  const [theme, setTheme] = useState<Theme>("day");
   const [menuOpen, setMenuOpen] = useState(false);
   const menuButtonRef = useRef<HTMLButtonElement>(null);
+  const activeTheme = themes.find((item) => item.id === theme) ?? themes[0];
+  const ActiveThemeIcon = activeTheme.icon;
+  const nextTheme = themes[(themes.indexOf(activeTheme) + 1) % themes.length];
 
   useEffect(() => {
     const saved = window.localStorage.getItem("portfolio-theme");
-    const next = saved === "day" ? "day" : "night";
+    const next: Theme = isTheme(saved) ? saved : "day";
     setTheme(next);
     document.documentElement.dataset.theme = next;
   }, []);
@@ -22,8 +41,7 @@ export function SiteShell({ children }: { children: React.ReactNode }) {
     setMenuOpen(false);
   }, [pathname]);
 
-  const toggleTheme = () => {
-    const next = theme === "night" ? "day" : "night";
+  const selectTheme = (next: Theme) => {
     setTheme(next);
     document.documentElement.dataset.theme = next;
     window.localStorage.setItem("portfolio-theme", next);
@@ -39,19 +57,30 @@ export function SiteShell({ children }: { children: React.ReactNode }) {
         }
       }}>
         <div className="header-inner">
-          <Link className="brand" href="/" aria-label="ShohanAlfaz home">ShohanAlfaz</Link>
-          <button ref={menuButtonRef} className="menu-toggle" type="button" aria-label={menuOpen ? "Close navigation" : "Open navigation"} aria-controls="primary-navigation" aria-expanded={menuOpen} onClick={() => setMenuOpen(!menuOpen)}>
-            <span aria-hidden="true" /><span aria-hidden="true" />
-          </button>
+          <Link className="brand" href="/" aria-label="ShohanAlfaz home">
+            <Image className="brand-logo" src="/images/shohanalfaz_logo.png" alt="" width={64} height={64} priority />
+          </Link>
           <nav id="primary-navigation" className={menuOpen ? "main-nav is-open" : "main-nav"} aria-label="Primary navigation">
             {navigation.map((item) => {
-              const active = item.href === "/" ? pathname === "/" : pathname.startsWith(item.href);
+              const route = item.href.split("#")[0];
+              const active = item.href === "/" ? pathname === "/" : !item.href.includes("#") && pathname.startsWith(route);
               return <Link key={item.href} href={item.href} className={active ? "active" : undefined} aria-current={active ? "page" : undefined} onClick={() => setMenuOpen(false)}>{item.label}</Link>;
             })}
           </nav>
-          <button className="theme-toggle" type="button" onClick={toggleTheme} aria-label={`Switch to ${theme === "night" ? "day" : "night"} mode`} title={`${theme} mode`}>
-            <span className={theme === "day" ? "is-active" : ""} aria-hidden="true">☀</span>
-            <span className={theme === "night" ? "is-active" : ""} aria-hidden="true">☾</span>
+          <div className="header-actions">
+            <button
+              className="theme-toggle"
+              type="button"
+              aria-label={`Switch color mood. Current: ${activeTheme.label}. Next: ${nextTheme.label}`}
+              title={`${activeTheme.label} → ${nextTheme.label}`}
+              onClick={() => selectTheme(nextTheme.id)}
+            >
+              <ActiveThemeIcon aria-hidden="true" />
+            </button>
+            <a className="button button-primary resume-button" href={personal.cvDownloadUrl} download="Shohan_Hossain_Alfaz_CV.pdf">Download Resume</a>
+          </div>
+          <button ref={menuButtonRef} className="menu-toggle" type="button" aria-label={menuOpen ? "Close navigation" : "Open navigation"} aria-controls="primary-navigation" aria-expanded={menuOpen} onClick={() => setMenuOpen(!menuOpen)}>
+            <span aria-hidden="true" /><span aria-hidden="true" />
           </button>
         </div>
       </header>
