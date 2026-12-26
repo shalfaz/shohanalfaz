@@ -1,10 +1,10 @@
 import Image from "next/image";
 import Link from "next/link";
-import { FaBriefcase, FaGraduationCap, FaLocationDot } from "react-icons/fa6";
+import { FaGraduationCap, FaLocationDot } from "react-icons/fa6";
 import { SiNextdotjs, SiReact, SiTypescript } from "react-icons/si";
-import { activities, education, experiences, personal } from "@/data/portfolio";
+import { SkillsCatalog } from "@/components/skills-catalog";
+import { activities, education, personal } from "@/data/portfolio";
 
-const sortedExperiences = [...experiences].sort((a, b) => b.startDate.localeCompare(a.startDate));
 const sortedEducation = [...education].sort((a, b) => b.startYear - a.startYear);
 
 export default function AboutPage() {
@@ -50,56 +50,36 @@ export default function AboutPage() {
         </div>
       </section>
 
-      <section className="about-trajectory" aria-label="Professional experience and education">
-        <div className="about-trajectory-column">
-          <header className="about-section-heading">
-            <p className="eyebrow"><span />Career trajectory</p>
-            <h2>Professional Experience</h2>
-            <p>Hands-on work building and improving real-world web products.</p>
-          </header>
-          <div className="about-timeline about-timeline-experience">
-            {sortedExperiences.map((item) => (
-              <article className="about-timeline-entry" key={`${item.company}-${item.startDate}`}>
-                <span className="about-timeline-milestone" aria-hidden="true" />
-                <div className="about-timeline-card">
-                  <div className="about-timeline-card-heading">
-                    <span className="about-timeline-icon" aria-hidden="true"><FaBriefcase /></span>
-                    <p className="about-timeline-date">{item.period}</p>
-                  </div>
-                  <h3>{item.role}</h3>
-                  <p className="about-timeline-institution">{item.company} <span>·</span> {item.project}</p>
-                  <p className="about-timeline-description">{item.detail}</p>
-                  <ul className="about-timeline-tags" aria-label="Technologies">
-                    {item.technologies.map((technology) => <li key={technology}>{technology}</li>)}
-                  </ul>
-                </div>
-              </article>
-            ))}
-          </div>
+      <section className="content-section about-skills-section" aria-labelledby="about-skills-title">
+        <div className="section-heading">
+          <p className="eyebrow"><span />Skills</p>
+          <h2 id="about-skills-title">Skills &amp; Technologies</h2>
+          <p>Tools and technologies I use across interface, backend, cloud, and AI work.</p>
         </div>
+        <SkillsCatalog />
+      </section>
 
-        <div className="about-trajectory-column">
-          <header className="about-section-heading">
-            <p className="eyebrow"><span />Education</p>
-            <h2>Academic Foundation</h2>
-            <p>A chronological record of academic study and qualifications.</p>
-          </header>
-          <div className="about-timeline about-timeline-education">
-            {sortedEducation.map((item) => (
-              <article className={`about-timeline-entry${item.current ? " is-current" : ""}`} key={item.institution}>
-                <span className="about-timeline-milestone" aria-hidden="true" />
-                <div className="about-timeline-card">
-                  <div className="about-timeline-card-heading">
-                    <span className="about-timeline-icon" aria-hidden="true"><FaGraduationCap /></span>
-                    <p className="about-timeline-date">{item.duration}</p>
-                  </div>
-                  <h3>{item.institution}</h3>
-                  <p className="about-timeline-institution">{item.degree}</p>
-                  <p className="about-timeline-grade">{item.grade}</p>
+      <section className="content-section about-education-section" aria-labelledby="about-education-title">
+        <header className="about-section-heading">
+          <p className="eyebrow"><span />Education</p>
+          <h2 id="about-education-title">Academic Foundation</h2>
+          <p>ULAB Computer Science and Engineering, alongside my earlier studies.</p>
+        </header>
+        <div className="about-timeline about-timeline-education">
+          {sortedEducation.map((item) => (
+            <article className={`about-timeline-entry${item.current ? " is-current" : ""}`} key={item.institution}>
+              <span className="about-timeline-milestone" aria-hidden="true" />
+              <div className="about-timeline-card">
+                <div className="about-timeline-card-heading">
+                  <span className="about-timeline-icon" aria-hidden="true"><FaGraduationCap /></span>
+                  <p className="about-timeline-date">{item.duration}</p>
                 </div>
-              </article>
-            ))}
-          </div>
+                <h3>{item.institution}</h3>
+                <p className="about-timeline-institution">{item.degree}</p>
+                <p className="about-timeline-grade">{item.grade}</p>
+              </div>
+            </article>
+          ))}
         </div>
       </section>
 

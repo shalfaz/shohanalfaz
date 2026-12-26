@@ -2,33 +2,33 @@ import Image from "next/image";
 import Link from "next/link";
 import { FaLinkedinIn } from "react-icons/fa6";
 import { SiGithub, SiGmail } from "react-icons/si";
-import { personal, projects } from "@/data/portfolio";
+import { HeroRoleRotator } from "@/components/hero-role-rotator";
+import { experiences, personal, projects } from "@/data/portfolio";
 
 export default function Home() {
+  const experience = experiences[0];
+
   return (
     <div className="home-page">
       <section className="hero reference-hero section-wrap">
         <div className="hero-copy reference-copy">
-          <p className="availability-pill"><span />OPEN TO WEB DEVELOPMENT OPPORTUNITIES</p>
-          <h1>Hi, I’m <em>Shohan Hossain Alfaz</em></h1>
-          <h2 className="hero-role">Junior Software Engineer — Building Modern Digital Experiences.</h2>
-          <p className="hero-summary">I build scalable full-stack web applications, multi-tenant SaaS platforms, and e-commerce experiences using React, Next.js, and TypeScript. Passionate about clean UI, practical problem-solving, and building impactful digital products.</p>
+          <h1><span>Hi, I&apos;m</span><em>Shohan Hossain Alfaz</em></h1>
+          <HeroRoleRotator />
+          <p className="hero-tagline">Crafting Next-Level Web Experiences for a World That Never Stands Still.</p>
           <div className="hero-actions reference-actions">
-            <Link className="button button-primary" href="/projects">View Projects <span>→</span></Link>
-            <Link className="button button-secondary" href="/contact">Contact Me</Link>
-            <a className="button button-ghost" href={personal.cvDownloadUrl} target="_blank" rel="noopener noreferrer" download="Shohan_Hossain_Alfaz_CV.pdf">Download CV <span>↓</span></a>
+            <a className="button button-primary" href={personal.cvDownloadUrl} download="Shohan_Hossain_Alfaz_CV.pdf">Download Resume</a>
+            <a className="button button-fiverr" href="https://www.fiverr.com/shohanalfaz" target="_blank" rel="noopener noreferrer">Hire Me on Fiverr</a>
           </div>
           <div className="hero-connect-row">
             <div className="hero-social-row">
-              <span>Find me on</span>
               <a href={personal.links.github} target="_blank" rel="noopener noreferrer" aria-label="Visit Shohan on GitHub" title="GitHub"><SiGithub className="social-brand github-brand" aria-hidden="true" /></a>
               <a href={personal.links.linkedin} target="_blank" rel="noopener noreferrer" aria-label="Visit Shohan on LinkedIn" title="LinkedIn"><FaLinkedinIn className="social-brand linkedin-brand" aria-hidden="true" /></a>
               <a href={`mailto:${personal.email}`} aria-label={`Email Shohan at ${personal.email}`} title="Email Shohan"><SiGmail className="social-brand gmail-brand" aria-hidden="true" /></a>
             </div>
-            <div className="hero-mini-stats" aria-label="Requested portfolio statistics needing verification">
-              <div><strong>2+</strong><span>Years experience</span></div>
-              <div><strong>20+</strong><span>Projects</span></div>
-              <div><strong>10+</strong><span>Client deals</span></div>
+            <div className="hero-mini-stats" aria-label="Experience and project statistics">
+              <div><strong>2+</strong><span>Years Experience</span></div>
+              <div><strong>15+</strong><span>Projects</span></div>
+              <div><strong>5+</strong><span>Client Deals</span></div>
             </div>
           </div>
         </div>
@@ -80,6 +80,29 @@ export default function Home() {
               </div>
             </article>
           ))}
+        </div>
+        <div className="home-core-stack" aria-label="Core stack and focus">
+          <p className="eyebrow"><span />Core Stack &amp; Focus</p>
+          <ul>
+            <li>Next.js</li>
+            <li>TypeScript</li>
+            <li>Node.js</li>
+            <li>MongoDB</li>
+            <li>AI / APIs</li>
+          </ul>
+        </div>
+      </section>
+
+      <section className="section-wrap home-credibility-band" aria-labelledby="home-credibility-title">
+        <div className="home-credibility-copy">
+          <p className="eyebrow"><span />Experience &amp; Credibility</p>
+          <h2 id="home-credibility-title">{experience.role} <span>at {experience.company}</span></h2>
+          <p>{experience.detail}</p>
+          <span className="home-credibility-period">{experience.period} · {personal.location}</span>
+        </div>
+        <div className="home-credibility-links">
+          <Link href="/experience">View Experience <span aria-hidden="true">→</span></Link>
+          <Link href="/about">About Me <span aria-hidden="true">→</span></Link>
         </div>
       </section>
 
