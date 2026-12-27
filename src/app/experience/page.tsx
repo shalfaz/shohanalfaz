@@ -4,9 +4,8 @@ import { experiences, personal, projects } from "@/data/portfolio";
 const experience = experiences[0];
 const deliveredProjects = projects.filter((project) => project.group === "elitebanga");
 const achievements = [
-  "Implemented strict tenant isolation and five-tier RBAC for KoriKhata's financial ledger.",
-  "Built maker-checker approval pipelines for the financial voucher workflow.",
-  "Delivered product discovery, persistent carts, and checkout workflows across Shilpalay and Looklify.",
+  "KoriKhata: Multi-branch BDT ledger with strict tenant isolation, branch-level controls, 5-tier RBAC, and maker-checker voucher approvals.",
+  "Shilpalay and Looklify: Responsive storefronts, checkout flows, lean queries, and Cloudinary media optimization.",
 ] as const;
 const metrics = [
   { value: String(deliveredProjects.length), label: "Group projects", detail: "Across finance and commerce" },
@@ -36,16 +35,14 @@ export default function ExperiencePage() {
               <p className="experience-company">{experience.company}</p>
               <p className="experience-location"><FaLocationDot aria-hidden="true" /> {personal.location}</p>
             </div>
-            <span className="experience-project-status">Project-Based</span>
           </header>
 
           <p className="experience-role-summary">
-            Completed a project-based internship for Elitebanga Group, delivering KoriKhata, Shilpalay, and Looklify with secure access,
-            approval workflows, reliable APIs, and responsive user experiences.
+            Project-based engineering internship delivering financial SaaS and e-commerce applications for Elitebanga Group.
           </p>
 
           <section className="experience-detail-section" aria-labelledby="experience-achievements-title">
-            <h3 id="experience-achievements-title">Key Achievements</h3>
+            <h3 id="experience-achievements-title">Highlights</h3>
             <ul className="experience-achievement-list">
               {achievements.map((achievement) => <li key={achievement}>{achievement}</li>)}
             </ul>

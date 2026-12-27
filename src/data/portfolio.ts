@@ -133,7 +133,7 @@ export const projects: PortfolioProject[] = [
     category: "DIGITAL NEWS",
     title: "Bilingual Digital News Portal & Newsroom CMS",
     description:
-      "International-standard bilingual (EN | বাং) digital news portal and newsroom CMS under Elitebanga Group with structured editorial workflows, category/article views, and media optimization.",
+      "International-standard bilingual (EN | বাং) digital news portal and newsroom CMS with structured editorial workflows, category/article views, and media optimization.",
     technologies: ["Next.js", "TypeScript", "MongoDB", "Cloudinary", "Tailwind CSS"],
     image: "/images/tbm_web.png",
     liveUrl: "https://the-bengal-meridian.vercel.app/",
@@ -189,12 +189,12 @@ export const education = [
 
 export const experiences = [
   {
-    role: "Software Engineering Intern",
+    role: "Software Engineering Intern (Project-Based)",
     company: "Elitebanga Group",
-    project: "Software Engineering",
-    period: "Project-Based Internship",
-    detail: "Delivered multi-tenant SaaS (KoriKhata) and full-stack e-commerce applications (Shilpalay, Looklify) with role-based access control, REST APIs, and responsive UI systems.",
-    technologies: ["Next.js", "TypeScript", "MongoDB", "NextAuth.js", "Tailwind CSS"],
+    project: "KoriKhata, Shilpalay, Looklify",
+    period: "Mar 2026 – Dec 2026",
+    detail: "Multi-branch BDT ledger with strict tenant isolation, branch-level controls, 5-tier RBAC, and maker-checker voucher approvals (KoriKhata); responsive storefronts, checkout flows, lean queries, and Cloudinary media optimization (Shilpalay, Looklify).",
+    technologies: ["Next.js 16", "TypeScript", "React", "MongoDB", "Mongoose", "NextAuth.js", "Cloudinary", "Tailwind CSS"],
   },
 ] as const;
 
