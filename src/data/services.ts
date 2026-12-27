@@ -13,7 +13,7 @@ export const serviceOffers = [
     title: "Custom Website Development",
     description: "Build clear, responsive websites with Next.js, TypeScript, and Tailwind CSS.",
     capabilities: ["Business & Organization Sites", "Landing Pages", "Portfolio Websites"],
-    proof: "The Bengal Meridian and Elitebanga Group demonstrate editorial and corporate sites.",
+    proof: "The Bengal Meridian and this portfolio showcase editorial and personal websites.",
     icon: FaGlobe,
   },
   {

@@ -8,8 +8,8 @@ const metrics = [
     detail: "SaaS, commerce, developer tools, and community products.",
   },
   {
-    value: experiences[0].period,
-    label: "Current experience",
+    value: "Project-Based",
+    label: "Experience type",
     detail: `${experiences[0].role} · ${experiences[0].company}`,
   },
   {
