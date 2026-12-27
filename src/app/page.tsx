@@ -1,13 +1,12 @@
 import Image from "next/image";
 import Link from "next/link";
-import { FaLinkedinIn } from "react-icons/fa6";
+import { FaEnvelope, FaGithub, FaLinkedinIn, FaLocationDot } from "react-icons/fa6";
 import { SiGithub, SiGmail } from "react-icons/si";
 import { HeroRoleRotator } from "@/components/hero-role-rotator";
-import { experiences, personal, projects } from "@/data/portfolio";
+import { personal, projects } from "@/data/portfolio";
+import { serviceOffers } from "@/data/services";
 
 export default function Home() {
-  const experience = experiences[0];
-
   return (
     <div className="home-page">
       <section className="hero reference-hero section-wrap">
@@ -46,6 +45,47 @@ export default function Home() {
         </div>
       </section>
 
+      <section className="section-wrap home-about-preview" aria-labelledby="home-about-title">
+        <div className="home-about-copy">
+          <p className="eyebrow"><span />About Me</p>
+          <h2 id="home-about-title">Building useful products, from interface to infrastructure.</h2>
+          <p>I create responsive web apps, SaaS platforms, and e-commerce experiences backed by dependable APIs and data workflows.</p>
+          <Link className="button button-primary home-about-link" href="/about">Know More <span aria-hidden="true">→</span></Link>
+        </div>
+        <dl className="home-about-facts">
+          <div><dt>Role</dt><dd>{personal.role}</dd></div>
+          <div><dt>Focus</dt><dd>Full-Stack Web, SaaS, AI &amp; APIs</dd></div>
+          <div><dt>Location</dt><dd>{personal.location}</dd></div>
+        </dl>
+      </section>
+
+      <section className="section-wrap home-services-preview" aria-labelledby="home-services-title">
+        <div className="section-heading-row">
+          <div className="section-heading">
+            <p className="eyebrow"><span />Services</p>
+            <h2 id="home-services-title">Web services for real products.</h2>
+            <p>From custom websites to full-stack applications, focused on dependable outcomes.</p>
+          </div>
+          <Link className="text-link" href="/services">View all services →</Link>
+        </div>
+        <div className="services-grid home-services-grid">
+          {serviceOffers.slice(0, 3).map((service) => {
+            const Icon = service.icon;
+            return (
+              <article className="service-offer-card" key={service.title}>
+                <div className="service-offer-icon"><Icon aria-hidden="true" /></div>
+                <h2>{service.title}</h2>
+                <p className="service-offer-description">{service.description}</p>
+                <ul className="service-tech-list" aria-label={`${service.title} capabilities`}>
+                  {service.capabilities.map((capability) => <li key={capability}>{capability}</li>)}
+                </ul>
+                <p className="service-proof"><span>Proven:</span>{service.proof}</p>
+              </article>
+            );
+          })}
+        </div>
+      </section>
+
       <section className="section-wrap section-block projects-page">
         <div className="section-heading-row">
           <div className="section-heading"><p className="eyebrow"><span />Selected work</p><h2>MY LATEST PROJECTS</h2><p>A selection of web platforms built around practical user needs.</p></div>
@@ -81,34 +121,31 @@ export default function Home() {
             </article>
           ))}
         </div>
-        <div className="home-core-stack" aria-label="Core stack and focus">
-          <p className="eyebrow"><span />Core Stack &amp; Focus</p>
-          <ul>
-            <li>Next.js</li>
-            <li>TypeScript</li>
-            <li>Node.js</li>
-            <li>MongoDB</li>
-            <li>AI / APIs</li>
-          </ul>
-        </div>
       </section>
 
-      <section className="section-wrap home-credibility-band" aria-labelledby="home-credibility-title">
-        <div className="home-credibility-copy">
-          <p className="eyebrow"><span />Experience &amp; Credibility</p>
-          <h2 id="home-credibility-title">{experience.role} <span>at {experience.company}</span></h2>
-          <p>{experience.detail}</p>
-          <span className="home-credibility-period">{experience.period} · {personal.location}</span>
+      <section className="section-wrap home-contact-preview" aria-labelledby="home-contact-title">
+        <div className="home-contact-card">
+          <div className="home-contact-copy">
+            <p className="eyebrow"><span />Get In Touch</p>
+            <h2 id="home-contact-title">Have a project in mind?</h2>
+            <p>Let&apos;s discuss how thoughtful web development can bring it to life.</p>
+            <Link className="button button-primary" href="/contact">Contact Me <span aria-hidden="true">→</span></Link>
+          </div>
+          <div className="home-contact-details">
+            <a className="home-contact-item" href={`mailto:${personal.email}`}>
+              <FaEnvelope aria-hidden="true" />
+              <span><small>Email</small><strong>{personal.email}</strong></span>
+            </a>
+            <div className="home-contact-item">
+              <FaLocationDot aria-hidden="true" />
+              <span><small>Location</small><strong>{personal.location}</strong></span>
+            </div>
+            <div className="home-contact-socials" aria-label="Social profiles">
+              <a href={personal.links.github} target="_blank" rel="noopener noreferrer"><FaGithub aria-hidden="true" />GitHub</a>
+              <a href={personal.links.linkedin} target="_blank" rel="noopener noreferrer"><FaLinkedinIn aria-hidden="true" />LinkedIn</a>
+            </div>
+          </div>
         </div>
-        <div className="home-credibility-links">
-          <Link href="/experience">View Experience <span aria-hidden="true">→</span></Link>
-          <Link href="/about">About Me <span aria-hidden="true">→</span></Link>
-        </div>
-      </section>
-
-      <section className="section-wrap contact-banner">
-        <div><p className="eyebrow"><span />Start a conversation</p><h2>Have a project in mind?</h2><p>Let&apos;s discuss how thoughtful web development can bring it to life.</p></div>
-        <Link className="button button-primary" href="/contact">Contact Me →</Link>
       </section>
     </div>
   );

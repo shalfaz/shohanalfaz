@@ -7,9 +7,9 @@ export const metadata: Metadata = {
   description:
     "Portfolio of Shohan Hossain Alfaz, a junior software engineer building responsive React.js, Next.js, and TypeScript applications.",
   icons: {
-    icon: "/favicon.png",
-    shortcut: "/favicon.png",
-    apple: "/favicon.png",
+    icon: "/images/shohanalfaz_favicon.jpg",
+    shortcut: "/images/shohanalfaz_favicon.jpg",
+    apple: "/images/shohanalfaz_favicon.jpg",
   },
 };
 
