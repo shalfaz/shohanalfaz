@@ -2,12 +2,13 @@ import Image from "next/image";
 import Link from "next/link";
 import { FaLinkedinIn } from "react-icons/fa6";
 import { SiGithub, SiGmail } from "react-icons/si";
+import { HomeContactSection } from "@/components/home-contact-section";
+import { ProjectGroupSection } from "@/components/project-group-section";
 import { HeroRoleRotator } from "@/components/hero-role-rotator";
-import { experiences, personal, projects } from "@/data/portfolio";
+import { groupedProjects, personal } from "@/data/portfolio";
+import { serviceOffers } from "@/data/services";
 
 export default function Home() {
-  const experience = experiences[0];
-
   return (
     <div className="home-page">
       <section className="hero reference-hero section-wrap">
@@ -46,70 +47,46 @@ export default function Home() {
         </div>
       </section>
 
-      <section className="section-wrap section-block projects-page">
+      <section className="section-wrap home-services-preview" aria-labelledby="home-services-title">
         <div className="section-heading-row">
-          <div className="section-heading"><p className="eyebrow"><span />Selected work</p><h2>MY LATEST PROJECTS</h2><p>A selection of web platforms built around practical user needs.</p></div>
+          <div className="section-heading">
+            <p className="eyebrow"><span />Services</p>
+            <h2 id="home-services-title">Services built around your goals.</h2>
+            <p>Practical web, SaaS, automation, and commerce solutions.</p>
+          </div>
+        </div>
+        <div className="services-grid home-services-grid">
+          {serviceOffers.slice(0, 6).map((service) => {
+            const Icon = service.icon;
+            return (
+              <article className="service-offer-card" key={service.title}>
+                <div className="service-offer-icon"><Icon aria-hidden="true" /></div>
+                <h2>{service.title}</h2>
+                <p className="service-offer-description">{service.description}</p>
+                <ul className="service-tech-list" aria-label={`${service.title} capabilities`}>
+                  {service.capabilities.map((capability) => <li key={capability}>{capability}</li>)}
+                </ul>
+                <p className="service-proof"><span>Proven:</span>{service.proof}</p>
+              </article>
+            );
+          })}
+        </div>
+        <div className="home-services-cta">
+          <Link className="button button-primary" href="/services">Know All</Link>
+        </div>
+      </section>
+
+      <section className="section-wrap section-block projects-page home-projects-page">
+        <div className="section-heading-row">
+          <div className="section-heading"><p className="eyebrow"><span />Selected work</p><h2>MY LATEST PROJECTS</h2><p>Featured products, group work, and client projects.</p></div>
           <Link className="text-link" href="/projects">View all projects →</Link>
         </div>
-        <div className="project-grid gallery-grid projects-masonry">
-          {projects.map((project) => (
-            <article className="project-card" key={project.name}>
-              <div className="project-image-wrap">
-                <Image
-                  className="project-mockup"
-                  src={project.image}
-                  alt={`${project.name} laptop mockup`}
-                  fill
-                  sizes="(max-width: 760px) 100vw, 50vw"
-                />
-              </div>
-              <div className="project-content">
-                <p className="project-category">{project.category}</p>
-                <h2>{project.name}</h2>
-                <p className="project-title">{project.title}</p>
-                <p className="project-description">{project.description}</p>
-                <ul className="tag-list">
-                  {project.technologies.map((technology) => <li key={technology}>{technology}</li>)}
-                </ul>
-                {(project.liveUrl || project.githubUrl) && (
-                  <div className="project-links">
-                    {project.liveUrl && <a href={project.liveUrl} target="_blank" rel="noopener noreferrer">View Project ↗</a>}
-                    {project.githubUrl && <a href={project.githubUrl} target="_blank" rel="noopener noreferrer">GitHub ↗</a>}
-                  </div>
-                )}
-              </div>
-            </article>
-          ))}
-        </div>
-        <div className="home-core-stack" aria-label="Core stack and focus">
-          <p className="eyebrow"><span />Core Stack &amp; Focus</p>
-          <ul>
-            <li>Next.js</li>
-            <li>TypeScript</li>
-            <li>Node.js</li>
-            <li>MongoDB</li>
-            <li>AI / APIs</li>
-          </ul>
-        </div>
+        {groupedProjects.map((group) => (
+          <ProjectGroupSection key={group.id} id={group.id} title={group.title} projects={group.projects} headingLevel={3} />
+        ))}
       </section>
 
-      <section className="section-wrap home-credibility-band" aria-labelledby="home-credibility-title">
-        <div className="home-credibility-copy">
-          <p className="eyebrow"><span />Experience &amp; Credibility</p>
-          <h2 id="home-credibility-title">{experience.role} <span>at {experience.company}</span></h2>
-          <p>{experience.detail}</p>
-          <span className="home-credibility-period">{experience.period} · {personal.location}</span>
-        </div>
-        <div className="home-credibility-links">
-          <Link href="/experience">View Experience <span aria-hidden="true">→</span></Link>
-          <Link href="/about">About Me <span aria-hidden="true">→</span></Link>
-        </div>
-      </section>
-
-      <section className="section-wrap contact-banner">
-        <div><p className="eyebrow"><span />Start a conversation</p><h2>Have a project in mind?</h2><p>Let&apos;s discuss how thoughtful web development can bring it to life.</p></div>
-        <Link className="button button-primary" href="/contact">Contact Me →</Link>
-      </section>
+      <HomeContactSection />
     </div>
   );
 }

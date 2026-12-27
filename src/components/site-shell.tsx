@@ -4,8 +4,22 @@ import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
-import { FaMoon, FaSun, FaTree, FaWater, FaWandMagicSparkles } from "react-icons/fa6";
+import {
+  FaEnvelope,
+  FaFolderOpen,
+  FaGithub,
+  FaHouse,
+  FaLinkedinIn,
+  FaMoon,
+  FaSun,
+  FaTree,
+  FaUser,
+  FaWater,
+  FaWandMagicSparkles,
+} from "react-icons/fa6";
 import { navigation, personal } from "@/data/portfolio";
+
+const logoSrc = "/images/shohanalfaz_logo.png";
 
 const themes = [
   { id: "day", label: "Light", icon: FaSun },
@@ -16,6 +30,19 @@ const themes = [
 ] as const;
 
 type Theme = (typeof themes)[number]["id"];
+
+const footerQuickLinks = [
+  { label: "Home", href: "/", icon: FaHouse },
+  { label: "About", href: "/about", icon: FaUser },
+  { label: "Projects", href: "/projects", icon: FaFolderOpen },
+  { label: "Contact", href: "/contact", icon: FaEnvelope },
+] as const;
+
+const footerServices = [
+  "Frontend Development",
+  "Backend Development",
+  "Responsive Design",
+] as const;
 
 function isTheme(value: string | null): value is Theme {
   return themes.some((theme) => theme.id === value);
@@ -58,7 +85,7 @@ export function SiteShell({ children }: { children: React.ReactNode }) {
       }}>
         <div className="header-inner">
           <Link className="brand" href="/" aria-label="ShohanAlfaz home">
-            <Image className="brand-logo" src="/images/shohanalfaz_logo.png" alt="" width={64} height={64} priority />
+            <Image className="brand-logo" src={logoSrc} alt="" width={80} height={71} priority />
           </Link>
           <nav id="primary-navigation" className={menuOpen ? "main-nav is-open" : "main-nav"} aria-label="Primary navigation">
             {navigation.map((item) => {
@@ -87,9 +114,59 @@ export function SiteShell({ children }: { children: React.ReactNode }) {
       <main>{children}</main>
       <footer className="site-footer">
         <div className="footer-inner">
-          <div><Link className="footer-brand" href="/">ShohanAlfaz</Link><p>Junior Software Engineer in Dhaka, Bangladesh.</p></div>
-          <div className="footer-links"><a href={`mailto:${personal.email}`}>Email</a><a href={personal.links.github} target="_blank" rel="noopener noreferrer">GitHub</a><a href={personal.links.linkedin} target="_blank" rel="noopener noreferrer">LinkedIn</a></div>
-          <p className="copyright">© {new Date().getFullYear()} Shohan Hossain Alfaz</p>
+          <section className="footer-column footer-identity" aria-label="About Shohan">
+            <Link className="footer-logo-link" href="/" aria-label="Shohan Alfaz home">
+              <Image className="footer-logo" src={logoSrc} alt="Shohan Alfaz" width={80} height={71} />
+            </Link>
+            <p>Software Developer building scalable full-stack web apps, SaaS platforms, AI integrations and automation.</p>
+            <div className="footer-socials" aria-label="Social links">
+              <a href={personal.links.github} target="_blank" rel="noopener noreferrer" aria-label="GitHub">
+                <FaGithub aria-hidden="true" />
+              </a>
+              <a href={personal.links.linkedin} target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">
+                <FaLinkedinIn aria-hidden="true" />
+              </a>
+              <a href={`mailto:${personal.email}`} aria-label="Email">
+                <FaEnvelope aria-hidden="true" />
+              </a>
+            </div>
+          </section>
+
+          <nav className="footer-column" aria-label="Quick links">
+            <h2>Quick Links</h2>
+            <ul className="footer-link-list">
+              {footerQuickLinks.map(({ label, href, icon: Icon }) => (
+                <li key={label}>
+                  <Link href={href}><Icon aria-hidden="true" />{label}</Link>
+                </li>
+              ))}
+            </ul>
+          </nav>
+
+          <nav className="footer-column" aria-label="Services">
+            <h2>Services</h2>
+            <ul className="footer-link-list footer-service-list">
+              {footerServices.map((service) => (
+                <li key={service}><Link href="/services">{service}</Link></li>
+              ))}
+            </ul>
+          </nav>
+
+          <section className="footer-column footer-contact">
+            <h2>Get In Touch</h2>
+            <a href={`mailto:${personal.email}`}><FaEnvelope aria-hidden="true" />{personal.email}</a>
+            <p>{personal.location}</p>
+            <div className="footer-contact-socials">
+              <a href={personal.links.linkedin} target="_blank" rel="noopener noreferrer">LinkedIn</a>
+              <a href={personal.links.github} target="_blank" rel="noopener noreferrer">GitHub</a>
+            </div>
+          </section>
+        </div>
+        <div className="footer-bottom">
+          <div className="footer-bottom-inner">
+            <p>© 2026 Shohan Hossain Alfaz. All rights reserved.</p>
+            <p>Built with Next.js &amp; Tailwind CSS</p>
+          </div>
         </div>
       </footer>
     </div>

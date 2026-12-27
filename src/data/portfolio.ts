@@ -28,7 +28,9 @@ export const skillGroups = [
   { name: "Tools", skills: ["Git", "GitHub", "WordPress", "Figma"] },
 ] as const;
 
-type PortfolioProject = {
+export type ProjectGroupId = "featured" | "elitebanga" | "client";
+
+export type PortfolioProject = {
   name: string;
   category: string;
   title: string;
@@ -36,12 +38,14 @@ type PortfolioProject = {
   technologies: string[];
   image: string;
   liveUrl: string;
-  githubUrl: string;
+  githubUrl?: string;
+  group: ProjectGroupId;
 };
 
 export const projects: PortfolioProject[] = [
   {
     name: "MergeGuard",
+    group: "featured",
     category: "AI DEVTOOL",
     title: "AI-Powered GitHub PR Reviewer & Auto-Fixer",
     description:
@@ -52,18 +56,8 @@ export const projects: PortfolioProject[] = [
     githubUrl: "https://github.com/shalfaz/mergeguard",
   },
   {
-    name: "KoriKhata",
-    category: "FINANCIAL SAAS",
-    title: "Multi-Tenant Financial Ledger & Expense SaaS",
-    description:
-      "Multi-tenant BDT (৳) financial ledger and expense management platform for Elitebanga Group with strict tenant isolation, 5-tier RBAC, and maker-checker voucher approval pipelines.",
-    technologies: ["Next.js 16", "TypeScript", "MongoDB", "NextAuth.js", "Cloudinary"],
-    image: "/images/korikhata_web.png",
-    liveUrl: "https://korikhata.vercel.app/",
-    githubUrl: "https://github.com/shalfaz/korikhata",
-  },
-  {
     name: "TaskAnt",
+    group: "featured",
     category: "MARKETPLACE",
     title: "Local Task & Delivery Assistance Marketplace",
     description:
@@ -74,18 +68,32 @@ export const projects: PortfolioProject[] = [
     githubUrl: "https://github.com/shalfaz/taskant",
   },
   {
-    name: "The Bengal Meridian",
-    category: "DIGITAL NEWS",
-    title: "Bilingual Digital News Portal & Newsroom CMS",
+    name: "Kotodur",
+    group: "featured",
+    category: "URBAN TRANSIT",
+    title: "Urban Transit & Bus-Tracking Web App",
     description:
-      "International-standard bilingual (EN | বাং) digital news portal and newsroom CMS under Elitebanga Group with structured editorial workflows, category/article views, and media optimization.",
-    technologies: ["Next.js", "TypeScript", "MongoDB", "Cloudinary", "Tailwind CSS"],
-    image: "/images/tbm_web.png",
-    liveUrl: "https://the-bengal-meridian.vercel.app/",
-    githubUrl: "https://github.com/shalfaz/the-bengal-meridian",
+      "Urban transit, bus-bunching simulation, and route-discovery web application built to simplify daily public commute navigation.",
+    technologies: ["Next.js", "TypeScript", "Tailwind CSS"],
+    image: "/images/kotodur_web.png",
+    liveUrl: "https://kotodur.vercel.app/",
+    githubUrl: "https://github.com/shalfaz/kotodur",
+  },
+  {
+    name: "KoriKhata",
+    group: "elitebanga",
+    category: "FINANCIAL SAAS",
+    title: "Multi-Tenant Financial Ledger & Expense SaaS",
+    description:
+      "Multi-tenant BDT (৳) financial ledger and expense management platform for Elitebanga Group with strict tenant isolation, 5-tier RBAC, and maker-checker voucher approval pipelines.",
+    technologies: ["Next.js 16", "TypeScript", "MongoDB", "NextAuth.js", "Cloudinary"],
+    image: "/images/korikhata_web.png",
+    liveUrl: "https://korikhata.vercel.app/",
+    githubUrl: "https://github.com/shalfaz/korikhata",
   },
   {
     name: "Shilpalay",
+    group: "elitebanga",
     category: "E-COMMERCE",
     title: "Fashion & Heritage E-Commerce Platform",
     description:
@@ -97,6 +105,7 @@ export const projects: PortfolioProject[] = [
   },
   {
     name: "Looklify",
+    group: "elitebanga",
     category: "E-COMMERCE",
     title: "Cosmetics E-Commerce Platform",
     description:
@@ -107,18 +116,8 @@ export const projects: PortfolioProject[] = [
     githubUrl: "https://github.com/shalfaz/looklify",
   },
   {
-    name: "Elitebanga Group",
-    category: "CORPORATE",
-    title: "Multi-Brand Corporate Website",
-    description:
-      "Multi-brand corporate portal uniting Jomidar, Shilpalay, Looklify, The Bengal Meridian, Mamar Kettle, and One World Hands with bilingual (EN | বাং) support, media hub, and career portal.",
-    technologies: ["Next.js", "TypeScript", "Tailwind CSS"],
-    image: "/images/ebg_web.png",
-    liveUrl: "https://elitebangagroup.vercel.app/",
-    githubUrl: "https://github.com/shalfaz/elitebangagroup",
-  },
-  {
     name: "One World Hands",
+    group: "client",
     category: "SOCIAL IMPACT",
     title: "NGO & Donation Management Platform",
     description:
@@ -129,17 +128,29 @@ export const projects: PortfolioProject[] = [
     githubUrl: "https://github.com/shalfaz/one-world-hands",
   },
   {
-    name: "Kotodur",
-    category: "URBAN TRANSIT",
-    title: "Urban Transit & Bus-Tracking Web App",
+    name: "The Bengal Meridian",
+    group: "client",
+    category: "DIGITAL NEWS",
+    title: "Bilingual Digital News Portal & Newsroom CMS",
     description:
-      "Urban transit, bus-bunching simulation, and route-discovery web application built to simplify daily public commute navigation.",
-    technologies: ["Next.js", "TypeScript", "Tailwind CSS"],
-    image: "/images/kotodur_web.png",
-    liveUrl: "https://kotodur.vercel.app/",
-    githubUrl: "https://github.com/shalfaz/kotodur",
+      "International-standard bilingual (EN | বাং) digital news portal and newsroom CMS under Elitebanga Group with structured editorial workflows, category/article views, and media optimization.",
+    technologies: ["Next.js", "TypeScript", "MongoDB", "Cloudinary", "Tailwind CSS"],
+    image: "/images/tbm_web.png",
+    liveUrl: "https://the-bengal-meridian.vercel.app/",
+    githubUrl: "https://github.com/shalfaz/the-bengal-meridian",
   },
 ];
+
+export const projectGroups = [
+  { id: "featured", title: "Featured Projects" },
+  { id: "elitebanga", title: "Elitebanga Group Projects" },
+  { id: "client", title: "Client Projects" },
+] as const;
+
+export const groupedProjects = projectGroups.map((group) => ({
+  ...group,
+  projects: projects.filter((project) => project.group === group.id),
+}));
 
 export const education = [
   {
@@ -178,12 +189,11 @@ export const education = [
 
 export const experiences = [
   {
-    role: "Junior Software Engineer",
+    role: "Software Engineering Intern",
     company: "Elitebanga Group",
     project: "Software Engineering",
-    period: "March 2026 – Present",
-    startDate: "2026-03",
-    detail: "Architecting and maintaining multi-tenant SaaS platforms (KoriKhata) and full-stack e-commerce applications (Shilpalay, Looklify) with role-based access control, REST APIs, and responsive UI systems.",
+    period: "Project-Based Internship",
+    detail: "Delivered multi-tenant SaaS (KoriKhata) and full-stack e-commerce applications (Shilpalay, Looklify) with role-based access control, REST APIs, and responsive UI systems.",
     technologies: ["Next.js", "TypeScript", "MongoDB", "NextAuth.js", "Tailwind CSS"],
   },
 ] as const;

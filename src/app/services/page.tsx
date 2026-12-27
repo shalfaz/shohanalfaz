@@ -1,57 +1,5 @@
-import {
-  FaCartShopping,
-  FaCode,
-  FaGaugeHigh,
-  FaLayerGroup,
-  FaUsers,
-  FaWandMagicSparkles,
-} from "react-icons/fa6";
 import { experiences, projects } from "@/data/portfolio";
-
-const services = [
-  {
-    title: "Full-Stack Web Applications",
-    description: "Responsive products built end to end, from user-facing interfaces to APIs and data workflows.",
-    technologies: ["React", "Next.js", "MongoDB"],
-    proof: "TaskAnt, Kotodur, and One World Hands span marketplace, transit, and community products.",
-    icon: FaCode,
-  },
-  {
-    title: "Next.js & TypeScript Systems",
-    description: "Typed, maintainable applications with reusable UI and dependable server-side workflows.",
-    technologies: ["Next.js", "TypeScript", "Tailwind CSS"],
-    proof: "The stack powers projects including MergeGuard and KoriKhata.",
-    icon: FaLayerGroup,
-  },
-  {
-    title: "Multi-Tenant SaaS & RBAC",
-    description: "Tenant-aware data boundaries, permission-based features, and controlled approval workflows.",
-    technologies: ["MongoDB", "Next.js", "RBAC"],
-    proof: "KoriKhata includes strict tenant isolation, 5-tier RBAC, and maker-checker approvals.",
-    icon: FaUsers,
-  },
-  {
-    title: "AI Integrations & Automation",
-    description: "Useful AI and automation workflows integrated into products and developer tools.",
-    technologies: ["Gemini API", "TypeScript", "Octokit"],
-    proof: "TaskAnt has a Gemini assistant; MergeGuard handles PR review and auto-fix workflows.",
-    icon: FaWandMagicSparkles,
-  },
-  {
-    title: "E-Commerce Platforms",
-    description: "Storefronts with product discovery, account and order flows, and checkout experiences.",
-    technologies: ["Next.js", "MongoDB", "Cloudinary"],
-    proof: "Shilpalay and Looklify demonstrate full-stack commerce work.",
-    icon: FaCartShopping,
-  },
-  {
-    title: "UI/UX & Performance Optimization",
-    description: "Responsive interfaces, clear interaction patterns, and optimized media across devices.",
-    technologies: ["React", "Tailwind CSS", "Cloudinary"],
-    proof: "Portfolio projects use responsive layouts and Cloudinary media optimization.",
-    icon: FaGaugeHigh,
-  },
-] as const;
+import { serviceOffers } from "@/data/services";
 
 const metrics = [
   {
@@ -60,8 +8,8 @@ const metrics = [
     detail: "SaaS, commerce, developer tools, and community products.",
   },
   {
-    value: experiences[0].period,
-    label: "Current experience",
+    value: "Project-Based",
+    label: "Experience type",
     detail: `${experiences[0].role} · ${experiences[0].company}`,
   },
   {
@@ -86,17 +34,17 @@ export default function ServicesPage() {
       </header>
 
       <section className="services-grid" aria-label="Development services">
-        {services.map((service) => {
+        {serviceOffers.map((service) => {
           const Icon = service.icon;
           return (
             <article className="service-offer-card" key={service.title}>
               <div className="service-offer-icon"><Icon aria-hidden="true" /></div>
               <h2>{service.title}</h2>
               <p className="service-offer-description">{service.description}</p>
-              <ul className="service-tech-list" aria-label={`${service.title} technologies`}>
-                {service.technologies.map((technology) => <li key={technology}>{technology}</li>)}
+              <ul className="service-tech-list" aria-label={`${service.title} capabilities`}>
+                {service.capabilities.map((capability) => <li key={capability}>{capability}</li>)}
               </ul>
-              <p className="service-proof"><span>Project proof</span>{service.proof}</p>
+              <p className="service-proof"><span>Proven:</span>{service.proof}</p>
             </article>
           );
         })}

@@ -2,16 +2,14 @@ import { FaLocationDot } from "react-icons/fa6";
 import { experiences, personal, projects } from "@/data/portfolio";
 
 const experience = experiences[0];
-const deliveredProjectNames = new Set(["KoriKhata", "The Bengal Meridian", "Shilpalay", "Looklify"]);
-const deliveredProjects = projects.filter((project) => deliveredProjectNames.has(project.name));
+const deliveredProjects = projects.filter((project) => project.group === "elitebanga");
 const achievements = [
   "Implemented strict tenant isolation and five-tier RBAC for KoriKhata's financial ledger.",
   "Built maker-checker approval pipelines for the financial voucher workflow.",
-  "Developed bilingual editorial workflows for The Bengal Meridian newsroom CMS.",
-  "Delivered product discovery, cart, checkout, and order workflows across Shilpalay and Looklify.",
+  "Delivered product discovery, persistent carts, and checkout workflows across Shilpalay and Looklify.",
 ] as const;
 const metrics = [
-  { value: "4", label: "Products delivered", detail: "Across finance, news, and commerce" },
+  { value: String(deliveredProjects.length), label: "Group projects", detail: "Across finance and commerce" },
   { value: "5-tier", label: "Role-based access", detail: "KoriKhata RBAC model" },
   { value: "2", label: "E-commerce platforms", detail: "Shilpalay and Looklify" },
   { value: "Multi-tenant", label: "SaaS workflows", detail: "Financial ledger and approvals" },
@@ -38,11 +36,11 @@ export default function ExperiencePage() {
               <p className="experience-company">{experience.company}</p>
               <p className="experience-location"><FaLocationDot aria-hidden="true" /> {personal.location}</p>
             </div>
-            <span className="experience-current"><i aria-hidden="true" />Current</span>
+            <span className="experience-project-status">Project-Based</span>
           </header>
 
           <p className="experience-role-summary">
-            Building multi-tenant SaaS and full-stack products for Elitebanga Group, with a focus on secure access,
+            Completed a project-based internship for Elitebanga Group, delivering KoriKhata, Shilpalay, and Looklify with secure access,
             approval workflows, reliable APIs, and responsive user experiences.
           </p>
 
@@ -54,7 +52,7 @@ export default function ExperiencePage() {
           </section>
 
           <section className="experience-detail-section" aria-labelledby="experience-projects-title">
-            <h3 id="experience-projects-title">Projects Delivered</h3>
+            <h3 id="experience-projects-title">Elitebanga Group Projects</h3>
             <div className="experience-project-links">
               {deliveredProjects.map((project) => (
                 <a className="experience-project-pill" href={project.liveUrl} key={project.name} target="_blank" rel="noopener noreferrer">
