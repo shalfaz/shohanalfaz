@@ -82,8 +82,17 @@ export default function Home() {
           <Link className="text-link" href="/projects">View all projects →</Link>
         </div>
         {groupedProjects.map((group) => (
-          <ProjectGroupSection key={group.id} id={group.id} title={group.title} projects={group.projects} headingLevel={3} />
+          <ProjectGroupSection
+            key={group.id}
+            id={group.id}
+            title={group.title}
+            projects={group.projects.filter((project) => project.name !== "Kotodur" && project.name !== "Looklify")}
+            headingLevel={3}
+          />
         ))}
+        <div className="home-projects-cta">
+          <Link className="button button-primary" href="/projects">View All</Link>
+        </div>
       </section>
 
       <HomeContactSection />
